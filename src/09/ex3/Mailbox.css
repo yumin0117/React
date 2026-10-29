@@ -1,0 +1,234 @@
+/* ===== 색상 / 공통 변수 ===== */
+.mailbox-page {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eef2ff;
+    --text-main: #111827;
+    --text-sub: #6b7280;
+    --border: #e5e7eb;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --danger: #ef4444;
+
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    background:
+            radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.22), transparent 40%),
+            radial-gradient(circle at 80% 85%, rgba(14, 165, 233, 0.18), transparent 40%),
+            #f5f7fb;
+}
+
+/* ===== 카드 ===== */
+.mailbox-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 44px 32px 32px;
+    box-sizing: border-box;
+    border-radius: 24px;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.04),
+            0 20px 50px rgba(79, 70, 229, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    text-align: center;
+    animation: card-in 0.5s ease-out;
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== 메일 아이콘 + 배지 ===== */
+.mailbox-icon-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 24px;
+}
+
+.mailbox-icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1, #0ea5e9);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.3);
+    animation: float 3s ease-in-out infinite;
+}
+
+.mailbox-icon svg {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+
+.unread-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 3px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--danger);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+    animation: badge-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+@keyframes badge-pop {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
+}
+
+/* ===== 텍스트 ===== */
+.mailbox-title {
+    margin: 0 0 16px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+}
+
+.mailbox-message {
+    margin: 0 0 28px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--text-sub);
+    background: var(--primary-light);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.mailbox-message strong {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* ===== 버튼 ===== */
+.mailbox-button {
+    width: 100%;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1, var(--primary));
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.mailbox-button:hover {
+    background: linear-gradient(135deg, #5b5ff0, var(--primary-hover));
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.4);
+    transform: translateY(-1px);
+}
+
+.mailbox-button:active {
+    transform: scale(0.98);
+}
+
+.mailbox-button:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.4);
+    outline-offset: 2px;
+}
+
+.button-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+}
+
+.mailbox-button:hover .button-icon {
+    transform: translateX(4px);
+}
+
+/* ===== 모바일 ===== */
+@media (max-width: 480px) {
+    .mailbox-card {
+        padding: 36px 20px 24px;
+        border-radius: 20px;
+    }
+
+    .mailbox-title {
+        font-size: 22px;
+    }
+
+    .mailbox-message {
+        font-size: 14px;
+    }
+}
+
+/* ===== 다크 모드 ===== */
+@media (prefers-color-scheme: dark) {
+    .mailbox-page {
+        --text-main: #f9fafb;
+        --text-sub: #cbd5e1;
+        --border: #374151;
+        --card-bg: rgba(31, 41, 55, 0.8);
+        --primary-light: rgba(99, 102, 241, 0.15);
+
+        background:
+                radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.3), transparent 40%),
+                radial-gradient(circle at 80% 85%, rgba(14, 165, 233, 0.2), transparent 40%),
+                #0f172a;
+    }
+
+    .mailbox-card {
+        border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .unread-badge {
+        border-color: #1f2937;
+    }
+
+    .mailbox-message strong {
+        color: #a5b4fc;
+    }
+}

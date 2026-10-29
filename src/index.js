@@ -14,17 +14,24 @@ import reportWebVitals from './reportWebVitals';
 // import ConfirmDialogList from "./04/ConfirmDialogList";
 // import WelcomeList from "./05/exam01/WelcomeList";
 // import BookList from "./05/exam02/BookList";
-import UserInfoList from "./05/exam03/UserInfoList";
+// import UserInfoList from "./05/exam03/UserInfoList";
 // import NotificationList from "./06/NotificationList";
 // import TextInputWithFocusButton from "./07/TextInputWithFocusButton";
-import Accommodate from "./07/01/Accommodate";
+// import Accommodate from "./07/01/Accommodate";
+// import Greeting from "./09/ex1/Greeting";
+// import LogInControl from "./09/ex2/LogInControl";
+// import Mailbox from "./09/ex3/Mailbox";
+// import LogInControl2 from "./09/ex3/LogInControl2";
+// import MainPage from "./09/ex4/MainPage";
+import LandingPage from "./09/finalEX/LandingPage";
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 
 setInterval(()=> {
     root.render(
         <React.StrictMode>
-            <Accommodate/>
+            <LandingPage/>
         </React.StrictMode>
     )}, 1000
 );

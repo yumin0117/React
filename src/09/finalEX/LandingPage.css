@@ -1,0 +1,374 @@
+/* ===== 색상 / 공통 변수 ===== */
+.landing-page {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eef2ff;
+    --text-main: #111827;
+    --text-sub: #6b7280;
+    --border: #e5e7eb;
+    --header-bg: rgba(255, 255, 255, 0.8);
+    --success: #10b981;
+
+    min-height: 100vh;
+    font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-main);
+    background:
+            radial-gradient(circle at 10% 30%, rgba(99, 102, 241, 0.18), transparent 40%),
+            radial-gradient(circle at 90% 70%, rgba(236, 72, 153, 0.14), transparent 40%),
+            #f8fafc;
+}
+
+/* ===== 툴바 ===== */
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.toolbar-inner {
+    max-width: 1120px;
+    height: 68px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.toolbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.toolbar-menu {
+    display: flex;
+    gap: 28px;
+}
+
+.toolbar-menu a {
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-sub);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.toolbar-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    transition: width 0.25s ease;
+}
+
+.toolbar-menu a:hover {
+    color: var(--text-main);
+}
+
+.toolbar-menu a:hover::after {
+    width: 100%;
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.welcome-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    animation: fade-in 0.3s ease;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateX(6px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.toolbar-button {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s, color 0.2s;
+}
+
+.toolbar-button:active {
+    transform: scale(0.97);
+}
+
+.toolbar-button:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.4);
+    outline-offset: 2px;
+}
+
+.toolbar-button.login {
+    border: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1, var(--primary));
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.toolbar-button.login:hover {
+    background: linear-gradient(135deg, #5b5ff0, var(--primary-hover));
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+}
+
+.toolbar-button.logout {
+    color: var(--text-main);
+    background: #ffffff;
+    border: 1px solid var(--border);
+}
+
+.toolbar-button.logout:hover {
+    color: #dc2626;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+/* ===== 히어로 영역 ===== */
+.hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 56px;
+}
+
+.hero-text {
+    animation: slide-up 0.6s ease-out;
+}
+
+@keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.hero-title {
+    margin: 0 0 20px;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-desc {
+    margin: 0 0 28px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-sub);
+}
+
+.hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-sub);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9ca3af;
+}
+
+.hero-status--on {
+    color: #047857;
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.hero-status--on .status-dot {
+    background: var(--success);
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+    70%  { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* ===== 이미지 ===== */
+.hero-image-wrap {
+    position: relative;
+    animation: slide-up 0.6s ease-out 0.15s both;
+}
+
+.hero-image-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 16px -16px -16px 16px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    opacity: 0.25;
+    z-index: 0;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 28px;
+    border: 6px solid #ffffff;
+    box-shadow: 0 24px 60px rgba(17, 24, 39, 0.18);
+    transition: transform 0.4s ease;
+}
+
+.hero-image:hover {
+    transform: translateY(-6px) rotate(-1deg);
+}
+
+/* ===== 태블릿 ===== */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 56px 24px;
+        gap: 48px;
+        text-align: center;
+    }
+
+    .hero-image-wrap {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+}
+
+/* ===== 모바일 ===== */
+@media (max-width: 600px) {
+    .toolbar-inner {
+        padding: 0 16px;
+    }
+
+    .toolbar-menu,
+    .logo-text {
+        display: none;
+    }
+
+    .welcome-text {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 40px 16px;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .hero-desc {
+        font-size: 15px;
+    }
+}
+
+/* ===== 다크 모드 ===== */
+@media (prefers-color-scheme: dark) {
+    .landing-page {
+        --text-main: #f9fafb;
+        --text-sub: #9ca3af;
+        --border: #374151;
+        --header-bg: rgba(15, 23, 42, 0.8);
+        --primary-light: rgba(99, 102, 241, 0.15);
+
+        background:
+                radial-gradient(circle at 10% 30%, rgba(99, 102, 241, 0.25), transparent 40%),
+                radial-gradient(circle at 90% 70%, rgba(236, 72, 153, 0.16), transparent 40%),
+                #0f172a;
+    }
+
+    .welcome-text {
+        color: #a5b4fc;
+    }
+
+    .toolbar-button.logout,
+    .hero-status {
+        background: #1f2937;
+    }
+
+    .toolbar-button.logout:hover {
+        background: rgba(220, 38, 38, 0.15);
+        border-color: rgba(220, 38, 38, 0.4);
+    }
+
+    .hero-status--on {
+        color: #6ee7b7;
+        background: rgba(16, 185, 129, 0.12);
+        border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .hero-image {
+        border-color: #1f2937;
+    }
+}
