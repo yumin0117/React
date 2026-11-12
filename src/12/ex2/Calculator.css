@@ -1,0 +1,264 @@
+/* 전체 컨테이너 및 카드 디자인 */
+.kettle-app-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.kettle-app-card {
+    background: #ffffff;
+    border: none;
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.kettle-app-title {
+    background: #3b82f6;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* 온도 입력 영역 */
+.kettle-input-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.kettle-input {
+    font-size: 2.2rem;
+    font-weight: 800;
+    width: 140px;
+    text-align: center;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 10px;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.kettle-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.kettle-input::placeholder {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.kettle-unit {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+/* 결과창 컨테이너 */
+.kettle-result-box {
+    margin-top: 20px;
+    padding: 30px 20px;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+}
+
+.kettle-result-box.is-calm {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.kettle-result-box.is-boiling {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+}
+
+/* =========================================
+   ☕ 주전자 CSS 아트 및 애니메이션 구현
+========================================= */
+.kettle-drawing {
+    position: relative;
+    width: 140px;
+    height: 120px;
+    margin: 0 auto 20px;
+}
+
+/* 주전자 몸통 */
+.kettle-part-body {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    width: 100px;
+    height: 80px;
+    background-color: #f8fafc;
+    border: 4px solid #334155;
+    border-radius: 30px 30px 15px 15px;
+    overflow: hidden;
+    z-index: 2;
+    box-sizing: border-box;
+}
+
+/* 주전자 내부의 물 */
+.kettle-water {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+    background-color: #60a5fa; /* 평온할 땐 파란색 */
+    transition: all 0.5s ease;
+}
+
+.kettle-result-box.is-boiling .kettle-water {
+    background-color: #ef4444; /* 끓을 땐 붉은색 */
+    height: 75%;
+}
+
+/* 주전자 뚜껑 */
+.kettle-part-lid {
+    position: absolute;
+    top: 27px;
+    left: 45px;
+    width: 50px;
+    height: 12px;
+    background-color: #334155;
+    border-radius: 10px 10px 0 0;
+    z-index: 3;
+}
+
+.kettle-part-lid::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 17px;
+    width: 16px;
+    height: 8px;
+    background-color: #94a3b8;
+    border-radius: 10px 10px 0 0;
+}
+
+/* 주전자 손잡이 */
+.kettle-part-handle {
+    position: absolute;
+    top: -5px;
+    left: 35px;
+    width: 70px;
+    height: 50px;
+    border: 6px solid #334155;
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+/* 주전자 주둥이 */
+.kettle-part-spout {
+    position: absolute;
+    bottom: 25px;
+    right: 0;
+    width: 30px;
+    height: 40px;
+    background-color: #f8fafc;
+    border: 4px solid #334155;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    transform: rotate(-15deg);
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+/* 수증기 애니메이션 */
+.steam-group {
+    position: absolute;
+    top: -10px;
+    right: -15px;
+    width: 40px;
+    height: 60px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-end;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.kettle-result-box.is-boiling .steam-group {
+    opacity: 1;
+}
+
+.vapor {
+    width: 6px;
+    background-color: rgba(156, 163, 175, 0.7);
+    border-radius: 10px;
+    filter: blur(2px);
+}
+
+.kettle-result-box.is-boiling .vapor {
+    animation: steam-rise 1.5s infinite ease-in;
+}
+
+.vapor.v1 { height: 20px; animation-delay: 0s; }
+.vapor.v2 { height: 35px; animation-delay: 0.3s; }
+.vapor.v3 { height: 25px; animation-delay: 0.6s; }
+
+@keyframes steam-rise {
+    0% { transform: translateY(0) scaleX(1); opacity: 0.8; }
+    100% { transform: translateY(-40px) scaleX(1.5); opacity: 0; }
+}
+
+/* 끓는 물 기포 애니메이션 */
+.water-bubble {
+    position: absolute;
+    bottom: -15px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.kettle-result-box.is-boiling .water-bubble {
+    animation: bubble-rise 0.8s infinite ease-in;
+}
+
+.wb1 { left: 15%; width: 10px; height: 10px; animation-delay: 0.1s; }
+.wb2 { left: 35%; width: 14px; height: 14px; animation-delay: 0.4s; }
+.wb3 { left: 55%; width: 8px; height: 8px; animation-delay: 0.2s; }
+.wb4 { left: 75%; width: 12px; height: 12px; animation-delay: 0.6s; }
+.wb5 { left: 85%; width: 6px; height: 6px; animation-delay: 0.3s; }
+
+@keyframes bubble-rise {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-60px); opacity: 0; }
+}
+
+/* 안내 문구 텍스트 */
+.kettle-message {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.kettle-result-box.is-calm .kettle-message {
+    color: #15803d;
+}
+
+.kettle-result-box.is-boiling .kettle-message {
+    color: #b91c1c;
+}

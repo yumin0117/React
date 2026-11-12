@@ -1,0 +1,70 @@
+/* Calculator.css */
+
+/* 전체 배경과 화면 중앙 정렬 */
+body {
+    background-color: #f4f7f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* 계산기 카드 껍데기 (fieldset) */
+fieldset {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    width: 320px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* 제목 뱃지 (legend) */
+legend {
+    background-color: #4f46e5;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+}
+
+/* 온도 입력창 (input) */
+input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333333;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* 입력창 클릭 시 효과 */
+input[type="text"]:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* 결과 출력 텍스트 (p) */
+p {
+    margin: 0;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #374151;
+    background-color: #f3f4f6;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
