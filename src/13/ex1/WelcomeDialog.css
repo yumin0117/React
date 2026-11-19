@@ -1,0 +1,54 @@
+/* 화면 전체를 채우고 세로 방향으로 가운데 정렬하는 배경 래퍼 */
+.Dialog-wrapper {
+    display: flex;
+    flex-direction: column; /* 카드를 위아래(세로)로 배치 */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f6f8;
+    margin: 0;
+    gap: 30px; /* 두 카드 사이의 간격 추가 */
+    padding: 20px; /* 화면이 작아졌을 때 여백 확보 */
+}
+
+/* 다이얼로그(카드) 본체 디자인 */
+.FancyBorder {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 30px;
+    background-color: #ffffff;
+    border: 3px solid #ccc;
+    border-radius: 20px;
+    box-sizing: border-box;
+
+    /* 내부 텍스트 가운데 정렬 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 파란색(blue) 테두리와 은은한 그림자 효과 */
+.FancyBorder-blue {
+    border-color: #007aff;
+    box-shadow: 0 15px 30px rgba(0, 122, 255, 0.15);
+}
+
+/* 제목 스타일 */
+.Dialog-title {
+    margin: 0 0 12px 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: #1d1d1f;
+    letter-spacing: -0.5px;
+}
+
+/* 메시지 스타일 */
+.Dialog-message {
+    margin: 0;
+    font-size: 16px;
+    color: #515154;
+    line-height: 1.6;
+    text-align: center;
+    word-break: keep-all;
+}

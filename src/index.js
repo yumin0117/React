@@ -31,7 +31,11 @@ import reportWebVitals from './reportWebVitals';
 // import FruitSelect from "./11/FruitSelect";
 // import Reservation from "./11/Reservation";
 // import Calculator from "./12/ex1/Calculator";
-import DistanceConverter from "./12/ex5/DistanceConverter";
+// import DistanceConverter from "./12/ex5/DistanceConverter";
+// import WelcomeDialog from "./13/ex1/WelcomeDialog";
+// import WelcomeDialog from "./13/ex2/WelcomeDialog";
+// import SignUpDialog from "./13/ex3/SignUpDialog";
+import ProfileCard from "./13/ex4/ProfileCard";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
@@ -39,7 +43,7 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 setInterval(()=> {
     root.render(
         <React.StrictMode>
-            <DistanceConverter/>
+            <ProfileCard/>
         </React.StrictMode>
     )}, 1000
 );

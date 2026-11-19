@@ -1,0 +1,119 @@
+/* 깊은 우주 배경과 화면 중앙 정렬 */
+.Dialog-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* 밤하늘/우주 느낌의 짙은 그라데이션 배경 */
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    padding: 20px;
+}
+
+/* 다이얼로그 카드 (유리창 너머로 우주를 보는 듯한 글래스모피즘 효과) */
+.FancyBorder {
+    width: 100%;
+    max-width: 420px;
+    padding: 50px 40px;
+    /* 반투명한 어두운 배경 */
+    background: rgba(15, 20, 35, 0.7);
+    backdrop-filter: blur(10px); /* 배경 흐림 처리 */
+    border-radius: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* 무중력처럼 위아래로 둥둥 떠다니는 애니메이션 적용 */
+    animation: float 4s ease-in-out infinite;
+}
+
+/* 무중력 애니메이션 키프레임 */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 파란색 네온 테두리 효과 (FancyBorder-blue) */
+.FancyBorder-blue {
+    border: 2px solid #00d4ff;
+    /* 바깥쪽과 안쪽으로 퍼지는 네온사인 빛망울 */
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4),
+    inset 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+/* 우주선 홀로그램 느낌의 제목 텍스트 */
+.Dialog-title {
+    margin: 0 0 15px 0;
+    font-size: 32px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff;
+}
+
+/* 안내 메시지 */
+.Dialog-message {
+    margin: 0 0 25px 0;
+    font-size: 16px;
+    color: #b0c4de; /* 연한 블루그레이 */
+    line-height: 1.6;
+    text-align: center;
+    word-break: keep-all;
+}
+
+/* 미래지향적인 입력창 (Input) */
+.Dialog-input {
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.5); /* 어두운 입력칸 */
+    border: 1px solid #4facfe;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.Dialog-input::placeholder {
+    color: #5a738e;
+}
+
+/* 입력창 포커스 시 네온 빛 효과 */
+.Dialog-input:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+    background: rgba(0, 30, 50, 0.6);
+}
+
+/* 사이버펑크/우주선 스타일 버튼 */
+.Dialog-button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(45deg, #00d4ff, #007aff);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 122, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.Dialog-button:hover {
+    background: linear-gradient(45deg, #00eeff, #0088ff);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+.Dialog-button:active {
+    transform: translateY(1px);
+}
